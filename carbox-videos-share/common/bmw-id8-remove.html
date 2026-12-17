@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>好连接 HaoLink · 通用操作视频 · 宝马ID8删除设备</title>
+    <link rel="stylesheet" href="../style.css?v=20270222" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="share-head">
+        <span class="brand"><span class="brand-cn">好连接</span><span class="brand-en">HaoLink</span></span>
+        <span class="model-badge">三型号共用 · 通用教程</span>
+      </div>
+      <div class="player-box">
+        <video
+          class="player"
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          poster="../../assets/images/covers/common/%E5%AE%9D%E9%A9%ACID8%E5%88%A0%E9%99%A4%E8%AE%BE%E5%A4%87.jpg"
+          src="../../assets/videos/common/%E5%AE%9D%E9%A9%ACID8%E5%88%A0%E9%99%A4%E8%AE%BE%E5%A4%87.mp4"
+        ></video>
+        <img
+          class="cover-img"
+          src="../../assets/images/covers/common/%E5%AE%9D%E9%A9%ACID8%E5%88%A0%E9%99%A4%E8%AE%BE%E5%A4%87.jpg"
+          alt=""
+          onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='../../assets/images/covers/default.jpg';if(this.previousElementSibling)this.previousElementSibling.poster='../../assets/images/covers/default.jpg';"
+        />
+        <span class="cover-title">宝马 ID8 车机删除设备</span>
+        <button type="button" class="center-play-btn" aria-label="播放">
+          <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M8 6.35c0-.85.92-1.36 1.62-.88l8.2 5.65c.64.44.64 1.32 0 1.76l-8.2 5.65c-.7.48-1.62-.03-1.62-.88V6.35z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <rect x="7.4" y="5.75" width="3.4" height="12.5" rx="1.7" fill="currentColor" />
+            <rect x="13.2" y="5.75" width="3.4" height="12.5" rx="1.7" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <section class="meta-card">
+        <div class="title-row">
+          <h1 class="title">宝马ID8删除设备</h1>
+          <span class="dur-pill">00:14</span>
+        </div>
+        <div class="steps-box">
+          <p class="steps-heading">文字操作步骤</p>
+          <ol class="steps-list">
+            <li>在宝马 ID8 车机主界面点击底部或屏幕上的「菜单」图标。</li>
+            <li>在「菜单」界面找到并点击「移动设备」。</li>
+            <li>在「我的设备」列表中找到已连接的盒子蓝牙（HI-BOX xxxx），点击进入设备详情。</li>
+            <li>向下滑动列表并点击「移除设备」，界面提示「没有连接设备」即删除完成。</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <script src="../../js/player.js?v=20270222"></script>
+    <script>
+      (function () {
+        if (!window.CARBOX_PLAYER) return;
+        window.CARBOX_PLAYER.attach({
+          container: document.querySelector('.player-box'),
+          video: document.querySelector('video.player'),
+          button: document.querySelector('.center-play-btn'),
+        });
+      })();
+    </script>
+  </body>
+</html>

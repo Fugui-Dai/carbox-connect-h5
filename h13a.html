@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" id="themeColorMeta" content="#ffffff" />
+    <title>好连接 HaoLink · H13A（6125）连接教程</title>
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(window.location.search);
+          var t = q.get('theme') || localStorage.getItem('haolianjie_theme');
+          if (t === 'dark' || t === 'light') {
+            document.documentElement.setAttribute('data-theme', t);
+            var m = document.getElementById('themeColorMeta');
+            if (m) m.setAttribute('content', t === 'dark' ? '#101216' : '#ffffff');
+          }
+          var f = q.get('font') || localStorage.getItem('haolianjie_font_scale') || localStorage.getItem('haolianjie_font');
+          var map = { normal: 100, large: 120, xlarge: 140 };
+          var n = map[f] || Number(f);
+          if (n >= 85 && n <= 150) {
+            document.documentElement.style.setProperty('--font-scale', (Math.round(n / 5) * 5 / 100).toFixed(2));
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css?v=20270221" />
+  </head>
+  <body data-lock-model="sc138">
+    <header class="page-header">
+      <div class="header-utility">
+        <span class="store-brand"><span class="store-brand-cn">好连接</span><span class="store-brand-en">HaoLink</span></span>
+        <div class="utility-tools">
+          <div class="font-control" id="fontControl">
+            <button
+              type="button"
+              class="font-toggle-pill"
+              id="fontToggle"
+              aria-expanded="false"
+              aria-controls="fontPopover"
+              aria-label="调节字体大小"
+            >
+              <span class="font-toggle-mark" aria-hidden="true">Aa</span>
+              <span class="font-toggle-label" id="fontToggleLabel">字号</span>
+            </button>
+            <div class="font-popover" id="fontPopover" role="dialog" aria-label="字体大小调节" hidden>
+              <div class="font-pop-head">
+                <span class="font-pop-title">字体大小</span>
+                <div class="font-pop-meta">
+                  <span class="font-pct" id="fontPct">100%</span>
+                  <button type="button" class="font-reset-btn" id="fontResetBtn">默认</button>
+                </div>
+              </div>
+              <div class="font-pop-controls">
+                <button type="button" class="font-step-btn" id="fontDecBtn" aria-label="缩小字体">A-</button>
+                <input
+                  type="range"
+                  class="font-range"
+                  id="fontRange"
+                  min="85"
+                  max="150"
+                  step="5"
+                  value="100"
+                  aria-label="拖动调节字体大小"
+                />
+                <button type="button" class="font-step-btn" id="fontIncBtn" aria-label="放大字体">A+</button>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="theme-pill"
+            id="themeToggle"
+            aria-label="切换日间或夜间模式"
+            aria-pressed="false"
+          >
+            <span class="theme-chip sun" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14">
+                <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7" />
+                <path
+                  d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span class="theme-chip moon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14">
+                <path
+                  d="M15.4 12.4A6.1 6.1 0 017.6 4.6a6.1 6.1 0 107.8 7.8z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <h1 id="pageTitle">H13A（6125）连接教程</h1>
+      <div class="model-tabs" id="modelTabs" role="tablist" aria-label="选择盒子型号"></div>
+      <div class="car-tabs" id="carTabs" role="tablist" aria-label="选择原车品牌或排查"></div>
+    </header>
+
+    <main class="page-main" id="cardList"></main>
+
+    <section class="help-section" id="helpSection" hidden aria-label="常见问题与排查">
+      <div class="help-card light-check-card">
+        <p class="help-card-label" id="ledCardTitle">看灯查状态</p>
+        <div class="light-status-list" id="lightList" aria-label="指示灯状态"></div>
+      </div>
+
+      <div class="trouble-list" id="troubleList"></div>
+    </section>
+
+    <script src="js/data.js?v=20270221"></script>
+    <script src="js/media.js?v=20270221"></script>
+    <script src="js/player.js?v=20270221"></script>
+    <script src="js/app.js?v=20270221"></script>
+  </body>
+</html>

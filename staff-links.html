@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>好连接 HaoLink · 内部客服链接速查表</title>
+    <style>
+      :root {
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --surface-soft: #eef1f6;
+        --text: #111827;
+        --muted: #5b6472;
+        --border: rgba(15, 23, 42, 0.09);
+        --accent: #0066cc;
+        --accent-soft: #eaf3fe;
+        --ok: #15803d;
+        --ok-soft: #dcfce7;
+        --warn: #b45309;
+        --warn-soft: #fef3c7;
+        --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101216;
+          --surface: #181c23;
+          --surface-soft: #222732;
+          --text: #f3f5f8;
+          --muted: #9aa4b2;
+          --border: rgba(255, 255, 255, 0.1);
+          --accent: #4d9cff;
+          --accent-soft: rgba(77, 156, 255, 0.16);
+          --ok: #4ade80;
+          --ok-soft: rgba(74, 222, 128, 0.14);
+          --warn: #fbbf24;
+          --warn-soft: rgba(251, 191, 36, 0.14);
+          --shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      .notice {
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: var(--warn-soft);
+        color: var(--warn);
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      .top-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .sub {
+        margin: 4px 0 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .filter-pills,
+      .sort-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .filter-pills {
+        flex: 1 1 100%;
+      }
+      .toolbar-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .pill-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .pill-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .search-input {
+        flex: 1 1 220px;
+        min-width: 200px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+      }
+      .search-input:focus {
+        border-color: var(--accent);
+      }
+      .base-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        margin-bottom: 18px;
+        font-size: 13px;
+      }
+      .base-bar label {
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .base-input {
+        flex: 1 1 260px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+        color: var(--text);
+        font-size: 13px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .line-switch {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        flex: 1 1 100%;
+      }
+      .line-hint {
+        flex: 1 1 100%;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .model-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+      }
+      .model-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .model-title {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 800;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .badge.is-ok { background: var(--ok-soft); color: var(--ok); }
+      .badge.is-warn { background: var(--warn-soft); color: var(--warn); }
+      .row-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .link-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--surface-soft);
+      }
+      .link-info {
+        min-width: 220px;
+        flex: 1 1 320px;
+      }
+      .link-name {
+        font-size: 14.5px;
+        font-weight: 700;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .tag-kind {
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+      .link-url {
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: var(--muted);
+        word-break: break-all;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 7px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn:active { transform: scale(0.97); }
+      .empty-tip {
+        margin: 14px 0 2px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        background: #111827;
+        color: #fff;
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        z-index: 99;
+      }
+      .toast[hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="notice">内部客服专用速查页：用于查找与复制各型号独立网页及单视频直达链接，请勿直接转发本页给客户。</div>
+
+      <div class="top-head">
+        <div>
+          <h1>好连接 HaoLink · 客服链接总表</h1>
+          <p class="sub">三个产品型号完全隔离；可发整套型号教程页，也可单独发某个操作视频链接。资源版本 v=20270222</p>
+        </div>
+      </div>
+
+      <div class="base-bar">
+        <div class="line-switch" id="lineSwitch">
+          <span class="toolbar-label">链接线路：</span>
+          <button type="button" class="pill-btn active" data-line="prod">自有服务器</button>
+          <button type="button" class="pill-btn" data-line="wb">WorkBuddy 云发布</button>
+        </div>
+        <label for="baseUrlInput">当前链接前缀：</label>
+        <input id="baseUrlInput" class="base-input" type="text" value="https://www.hctsz.link/carboxconnect/" />
+        <button type="button" class="btn" id="resetBaseBtn">恢复默认前缀</button>
+        <span class="line-hint" id="lineHint"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="modelFilters"></div>
+        <div class="sort-pills" id="sortOptions"></div>
+        <input id="searchInput" class="search-input" type="search" placeholder="搜索手机品牌 / 连接方式 / 文件名..." />
+      </div>
+
+      <div id="catalogRoot"></div>
+    </main>
+
+    <div class="toast" id="toast" hidden>已复制到剪贴板</div>
+
+    <script>
+      (function () {
+        var CATALOG = [{"id":"rk3528a","chip":"3528","code":"H02L（3528）","isCommon":false,"pageFile":"h02l.html","videos":[{"title":"原车连盒子","videoName":"1-盒子连接宝马车机","dur":"00:30","kind":"formal","shareSlug":"bmw-connect","shareRel":"carbox-videos-share/3528/bmw-connect.html"},{"title":"苹果手机 CarPlay 连接","videoName":"2-苹果手机连接CarPlay","dur":"00:18","kind":"formal","shareSlug":"iphone-carplay","shareRel":"carbox-videos-share/3528/iphone-carplay.html"},{"title":"华为手机 HiCar 配对码连接","videoName":"3-华为手机配对码连接","dur":"00:31","kind":"formal","shareSlug":"huawei-paircode","shareRel":"carbox-videos-share/3528/huawei-paircode.html"},{"title":"华为手机 HiCar 二维码连接","videoName":"4-华为手机二维码连接","dur":"00:33","kind":"formal","shareSlug":"huawei-qr","shareRel":"carbox-videos-share/3528/huawei-qr.html"},{"title":"荣耀手机 HiCar 二维码连接","videoName":"5-荣耀手机二维码连接","dur":"00:28","kind":"formal","shareSlug":"honor-qr","shareRel":"carbox-videos-share/3528/honor-qr.html"},{"title":"小米手机 CarLife 连接","videoName":"10-小米手机CarLife热点连接1080P","dur":"01:09","kind":"formal","shareSlug":"xiaomi-hotspot-1080p","shareRel":"carbox-videos-share/3528/xiaomi-hotspot-1080p.html"},{"title":"vivo 手机 CarLife 连接","videoName":"11-vivo手机CarLife热点连接","dur":"01:10","kind":"formal","shareSlug":"vivo-hotspot","shareRel":"carbox-videos-share/3528/vivo-hotspot.html"},{"title":"OPPO 手机 CarLife 连接","videoName":"12-OPPO手机CarLife热点连接","dur":"01:20","kind":"formal","shareSlug":"oppo-hotspot","shareRel":"carbox-videos-share/3528/oppo-hotspot.html"},{"title":"谷歌手机连接 Android Auto","videoName":"6-谷歌手机连接AndroidAuto","dur":"00:30","kind":"backup","shareSlug":"google","shareRel":"carbox-videos-share/3528/google.html"},{"title":"小米手机 CarLife WLAN 直连","videoName":"7-小米手机CarLifeWLAN直连","dur":"00:53","kind":"backup","shareSlug":"xiaomi-wlan","shareRel":"carbox-videos-share/3528/xiaomi-wlan.html"},{"title":"OPPO 手机 CarLife WLAN 直连","videoName":"8-OPPO手机CarLifeWLAN直连","dur":"00:57","kind":"backup","shareSlug":"oppo-wlan","shareRel":"carbox-videos-share/3528/oppo-wlan.html"},{"title":"vivo 手机 CarLife WLAN 直连","videoName":"9-vivo手机CarLifeWLAN直连","dur":"00:46","kind":"backup","shareSlug":"vivo-wlan","shareRel":"carbox-videos-share/3528/vivo-wlan.html"},{"title":"小米手机 CarLife 热点连接 720P","videoName":"10小米手机CarLife热点连接720P","dur":"01:09","kind":"backup","shareSlug":"xiaomi-hotspot","shareRel":"carbox-videos-share/3528/xiaomi-hotspot.html"}]},{"id":"sm4450","chip":"4450","code":"H16A（4450）","isCommon":false,"pageFile":"h16a.html","videos":[]},{"id":"sc138","chip":"6125","code":"H13A（6125）","isCommon":false,"pageFile":"h13a.html","videos":[]},{"id":"common","chip":"common","code":"通用操作视频","isCommon":true,"pageFile":"","videos":[{"title":"宝马 ID8 车机删除设备","videoName":"宝马ID8删除设备","dur":"00:14","kind":"common","shareSlug":"bmw-id8-remove","shareRel":"carbox-videos-share/common/bmw-id8-remove.html"},{"title":"盒子无法进入程序抓 Log","videoName":"盒子不能进入程序抓取log","dur":"00:12","kind":"common","shareSlug":"cant-enter-grab-log","shareRel":"carbox-videos-share/common/cant-enter-grab-log.html"}]}];
+        var activeChip = 'all';
+        var sortMode = 'grouped';
+        var query = '';
+        try {
+          var savedSort = localStorage.getItem('haolianjie_staff_sort');
+          if (savedSort === 'grouped' || savedSort === 'number') sortMode = savedSort;
+        } catch (e) {}
+
+        var LINE_CONFIG = {
+          prod: {
+            base: 'https://www.hctsz.link/carboxconnect/',
+            sharecode: '',
+            hint: '自有服务器链接：直接复制即可，无需 sharecode。'
+          },
+          wb: {
+            base: 'https://haolianjie-carbox.app.workbuddy.host/',
+            sharecode: 'CDONAPAXE6',
+            hint: 'WorkBuddy 云发布链接：必须整条复制并保留 ?sharecode=CDONAPAXE6，删掉 sharecode 会打不开（403）。'
+          }
+        };
+        var currentLine = 'prod';
+        var savedLine = null;
+        try {
+          savedLine = localStorage.getItem('haolianjie_staff_line');
+        } catch (e) {}
+        if (savedLine === 'prod' || savedLine === 'wb') {
+          currentLine = savedLine;
+        } else if (window.location.hostname && window.location.hostname.indexOf('workbuddy.host') !== -1) {
+          currentLine = 'wb';
+        }
+
+        var baseInput = document.getElementById('baseUrlInput');
+        var resetBaseBtn = document.getElementById('resetBaseBtn');
+        var lineSwitch = document.getElementById('lineSwitch');
+        var lineHint = document.getElementById('lineHint');
+        var filterRoot = document.getElementById('modelFilters');
+        var sortRoot = document.getElementById('sortOptions');
+        var searchInput = document.getElementById('searchInput');
+        var catalogRoot = document.getElementById('catalogRoot');
+        var toastEl = document.getElementById('toast');
+        var toastTimer = null;
+
+        baseInput.value = LINE_CONFIG[currentLine].base;
+        if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && currentLine === 'prod') {
+          if (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+            baseInput.value = window.location.href.replace(/[^/]*([?#].*)?$/, '');
+          }
+        }
+
+        function syncLineUi() {
+          lineSwitch.querySelectorAll('[data-line]').forEach(function (btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-line') === currentLine);
+          });
+          lineHint.textContent = LINE_CONFIG[currentLine].hint;
+        }
+
+        function applyLine(line, keepBase) {
+          currentLine = LINE_CONFIG[line] ? line : 'prod';
+          try {
+            localStorage.setItem('haolianjie_staff_line', currentLine);
+          } catch (e) {}
+          if (!keepBase) baseInput.value = LINE_CONFIG[currentLine].base;
+          syncLineUi();
+          renderCatalog();
+        }
+
+        function previewHref(rel) {
+          return currentLine === 'wb' ? fullUrl(rel) : rel;
+        }
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.hidden = true;
+          }, 2200);
+        }
+
+        function copyText(text, msg) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(
+              function () { showToast(msg); },
+              function () { fallbackCopy(text, msg); }
+            );
+          } else {
+            fallbackCopy(text, msg);
+          }
+        }
+
+        function fallbackCopy(text, msg) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(msg);
+          } catch (e) {
+            showToast('复制失败，请手动复制');
+          }
+          document.body.removeChild(ta);
+        }
+
+        function fullUrl(rel) {
+          var base = (baseInput.value || '').trim();
+          if (base && !base.endsWith('/')) base += '/';
+          var url = base + rel;
+          var cfg = LINE_CONFIG[currentLine] || LINE_CONFIG.prod;
+          if (cfg.sharecode) {
+            url += (url.indexOf('?') === -1 ? '?' : '&') + 'sharecode=' + encodeURIComponent(cfg.sharecode);
+          }
+          return url;
+        }
+
+        function renderFilters() {
+          var tabs = [{ chip: 'all', label: '全部分类' }].concat(
+            CATALOG.map(function (m) {
+              return { chip: m.chip, label: m.code + '（' + m.videos.length + '个视频）' };
+            })
+          );
+          filterRoot.innerHTML = tabs
+            .map(function (t) {
+              return '<button type="button" class="pill-btn' + (activeChip === t.chip ? ' active' : '') + '" data-chip="' + t.chip + '">' + t.label + '</button>';
+            })
+            .join('');
+          filterRoot.querySelectorAll('[data-chip]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              activeChip = btn.getAttribute('data-chip');
+              renderFilters();
+              renderCatalog();
+            });
+          });
+        }
+
+        function renderSortOptions() {
+          var options = [
+            { mode: 'grouped', label: '先正式后备选' },
+            { mode: 'number', label: '按编号排序' }
+          ];
+          sortRoot.innerHTML =
+            '<span class="toolbar-label">排序：</span>' +
+            options
+              .map(function (opt) {
+                return '<button type="button" class="pill-btn' + (sortMode === opt.mode ? ' active' : '') + '" data-sort="' + opt.mode + '">' + opt.label + '</button>';
+              })
+              .join('');
+          sortRoot.querySelectorAll('[data-sort]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              sortMode = btn.getAttribute('data-sort');
+              try {
+                localStorage.setItem('haolianjie_staff_sort', sortMode);
+              } catch (e) {}
+              renderSortOptions();
+              renderCatalog();
+            });
+          });
+        }
+
+        function parseVideoOrder(name) {
+          var m = String(name || '').match(/^(\d+)/);
+          return m ? parseInt(m[1], 10) : Infinity;
+        }
+
+        function esc(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function renderCatalog() {
+          var kw = query.trim().toLowerCase();
+          var visibleModels = CATALOG.filter(function (m) {
+            return activeChip === 'all' || m.chip === activeChip;
+          });
+
+          catalogRoot.innerHTML = visibleModels
+            .map(function (m) {
+              var pageUrl = fullUrl(m.pageFile);
+              var filteredVideos = m.videos.filter(function (v) {
+                if (!kw) return true;
+                return (
+                  v.videoName.toLowerCase().includes(kw) ||
+                  v.title.toLowerCase().includes(kw) ||
+                  v.shareRel.toLowerCase().includes(kw) ||
+                  m.code.toLowerCase().includes(kw)
+                );
+              });
+              if (sortMode === 'number') {
+                filteredVideos = filteredVideos.slice().sort(function (a, b) {
+                  var na = parseVideoOrder(a.videoName);
+                  var nb = parseVideoOrder(b.videoName);
+                  if (na !== nb) return na - nb;
+                  if (a.kind !== b.kind) return a.kind === 'formal' ? -1 : 1;
+                  return a.videoName.localeCompare(b.videoName, 'zh-CN', { numeric: true });
+                });
+              }
+
+              var statusBadge = m.isCommon
+                ? '<span class="badge is-ok">共 ' + m.videos.length + ' 个三型号共用视频</span>'
+                : m.videos.length
+                  ? '<span class="badge is-ok">已上线 ' + m.videos.length + ' 个单视频链接</span>'
+                  : '<span class="badge is-warn">暂未上传视频（仅文字步骤占位）</span>';
+
+              var rowsHtml = '';
+              if (!m.isCommon && (!kw || m.code.toLowerCase().includes(kw) || m.pageFile.toLowerCase().includes(kw) || '完整教程'.includes(kw))) {
+                rowsHtml +=
+                  '<div class="link-row">' +
+                    '<div class="link-info">' +
+                      '<div class="link-name">' + esc(m.code) + ' 完整教程页 <span class="tag-kind">整页入口</span></div>' +
+                      '<div class="link-url">' + esc(pageUrl) + '</div>' +
+                    '</div>' +
+                    '<div class="actions">' +
+                      '<button type="button" class="btn btn-primary" data-copy="' + esc(pageUrl) + '">复制链接</button>' +
+                      '<button type="button" class="btn" data-copy="' + esc('您好，这是【' + m.code + '】车机盒子完整连接教程页（含视频和排查方法）：' + pageUrl) + '">复制话术</button>' +
+                      '<a class="btn" href="' + esc(previewHref(m.pageFile)) + '" target="_blank" rel="noopener">预览</a>' +
+                    '</div>' +
+                  '</div>';
+              }
+
+              rowsHtml += filteredVideos
+                .map(function (v) {
+                  var url = fullUrl(v.shareRel);
+                  var kindLabel = m.isCommon ? '三型号共用视频' : (v.kind === 'formal' ? '正式教程页视频' : '备选单发视频');
+                  var speech = m.isCommon
+                    ? '您好，请按这个【' + v.title + '】操作视频步骤操作：' + url
+                    : '您好，请按这个【' + m.code + ' · ' + v.title + '】操作视频步骤连接：' + url;
+                  return (
+                    '<div class="link-row">' +
+                      '<div class="link-info">' +
+                        '<div class="link-name">' + esc(v.videoName) + ' <span class="tag-kind">' + kindLabel + '</span> <span class="tag-kind">' + esc(v.dur || '--:--') + '</span></div>' +
+                        '<div class="link-url">' + esc(url) + '</div>' +
+                      '</div>' +
+                      '<div class="actions">' +
+                        '<button type="button" class="btn btn-primary" data-copy="' + esc(url) + '">复制链接</button>' +
+                        '<button type="button" class="btn" data-copy="' + esc(speech) + '">复制话术</button>' +
+                        '<a class="btn" href="' + esc(previewHref(v.shareRel)) + '" target="_blank" rel="noopener">预览</a>' +
+                      '</div>' +
+                    '</div>'
+                  );
+                })
+                .join('');
+
+              if (!m.videos.length && !kw) {
+                rowsHtml += '<p class="empty-tip">该型号视频尚未录入：后续将视频放到 assets/videos/' + esc(m.chip) + '/ 并在 js/data.js 填入条目后，运行 node scripts/build-share.mjs 即可自动生成全部单视频链接。</p>';
+              } else if (!rowsHtml) {
+                rowsHtml += '<p class="empty-tip">该型号下无匹配搜索条件的视频。</p>';
+              }
+
+              return (
+                '<section class="model-card">' +
+                  '<div class="model-head">' +
+                    '<h2 class="model-title">' + esc(m.code) + '</h2>' +
+                    statusBadge +
+                  '</div>' +
+                  '<div class="row-list">' + rowsHtml + '</div>' +
+                '</section>'
+              );
+            })
+            .join('');
+
+          catalogRoot.querySelectorAll('[data-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              copyText(btn.getAttribute('data-copy'), '已复制到剪贴板');
+            });
+          });
+        }
+
+        baseInput.addEventListener('input', renderCatalog);
+        lineSwitch.querySelectorAll('[data-line]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var line = btn.getAttribute('data-line');
+            if (line === currentLine) return;
+            applyLine(line, false);
+            showToast(line === 'wb' ? '已切换 WorkBuddy 云发布线路（自动携带 sharecode）' : '已切换自有服务器线路');
+          });
+        });
+        resetBaseBtn.addEventListener('click', function () {
+          baseInput.value = LINE_CONFIG[currentLine].base;
+          renderCatalog();
+          showToast('已恢复当前线路默认前缀');
+        });
+        searchInput.addEventListener('input', function () {
+          query = searchInput.value || '';
+          renderCatalog();
+        });
+
+        syncLineUi();
+        renderFilters();
+        renderSortOptions();
+        renderCatalog();
+      })();
+    </script>
+  </body>
+</html>

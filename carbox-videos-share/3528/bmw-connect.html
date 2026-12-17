@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>好连接 HaoLink · H02L（3528） · 1-盒子连接宝马车机</title>
+    <link rel="stylesheet" href="../style.css?v=20270222" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="share-head">
+        <span class="brand"><span class="brand-cn">好连接</span><span class="brand-en">HaoLink</span></span>
+        <span class="model-badge">H02L（3528） 专用</span>
+      </div>
+      <div class="player-box">
+        <video
+          class="player"
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          poster="../../assets/images/covers/3528/%E6%AD%A3%E5%BC%8F%E6%93%8D%E4%BD%9C%E8%A7%86%E9%A2%91/1-%E7%9B%92%E5%AD%90%E8%BF%9E%E6%8E%A5%E5%AE%9D%E9%A9%AC%E8%BD%A6%E6%9C%BA.jpg"
+          src="../../assets/videos/3528/%E6%AD%A3%E5%BC%8F%E6%93%8D%E4%BD%9C%E8%A7%86%E9%A2%91/1-%E7%9B%92%E5%AD%90%E8%BF%9E%E6%8E%A5%E5%AE%9D%E9%A9%AC%E8%BD%A6%E6%9C%BA.mp4"
+        ></video>
+        <img
+          class="cover-img"
+          src="../../assets/images/covers/3528/%E6%AD%A3%E5%BC%8F%E6%93%8D%E4%BD%9C%E8%A7%86%E9%A2%91/1-%E7%9B%92%E5%AD%90%E8%BF%9E%E6%8E%A5%E5%AE%9D%E9%A9%AC%E8%BD%A6%E6%9C%BA.jpg"
+          alt=""
+          onerror="if(this.dataset.fb)return;this.dataset.fb='1';this.src='../../assets/images/covers/default.jpg';if(this.previousElementSibling)this.previousElementSibling.poster='../../assets/images/covers/default.jpg';"
+        />
+        <span class="cover-title">原车连盒子</span>
+        <button type="button" class="center-play-btn" aria-label="播放">
+          <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M8 6.35c0-.85.92-1.36 1.62-.88l8.2 5.65c.64.44.64 1.32 0 1.76l-8.2 5.65c-.7.48-1.62-.03-1.62-.88V6.35z" fill="currentColor" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <rect x="7.4" y="5.75" width="3.4" height="12.5" rx="1.7" fill="currentColor" />
+            <rect x="13.2" y="5.75" width="3.4" height="12.5" rx="1.7" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <section class="meta-card">
+        <div class="title-row">
+          <h1 class="title">1-盒子连接宝马车机</h1>
+          <span class="dur-pill">00:30</span>
+        </div>
+        <div class="steps-box">
+          <p class="steps-heading">文字操作步骤</p>
+          <ol class="steps-list">
+            <li>确认原车带 CarPlay 功能后，将电源线插入原车 USB 的 Type-C 端口为盒子供电。</li>
+            <li><span>进入原车连接入口（看车机屏幕有哪个菜单选哪个）：</span>
+              <ul class="step-sublist">
+                <li><strong>ID7：</strong>「应用程序」→「Apple CarPlay」</li>
+                <li><strong>ID8：</strong>在原车系统 MENU 界面选择「移动设备」，点「连接新设备」</li>
+              </ul></li>
+            <li>选择「HI-BOX xxxx」启动配对，点「使用 Apple CarPlay」再点「继续」。</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+    <script src="../../js/player.js?v=20270222"></script>
+    <script>
+      (function () {
+        if (!window.CARBOX_PLAYER) return;
+        window.CARBOX_PLAYER.attach({
+          container: document.querySelector('.player-box'),
+          video: document.querySelector('video.player'),
+          button: document.querySelector('.center-play-btn'),
+        });
+      })();
+    </script>
+  </body>
+</html>
